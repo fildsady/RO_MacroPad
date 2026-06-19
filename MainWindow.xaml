@@ -1,0 +1,99 @@
+<Window x:Class="RO_MacroPad.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.modernwpf.com/2019"
+        ui:WindowHelper.UseModernWindowStyle="True"
+        Title="RO Macro Pad" MinHeight="600" MinWidth="600" Height="650" Width="700"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="120"/>
+        </Grid.RowDefinitions>
+
+        <!-- Connect + Theme -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,12">
+            <ComboBox x:Name="cmbTheme" DockPanel.Dock="Right" Width="100" SelectionChanged="CmbTheme_Changed">
+                <ComboBoxItem Content="System" IsSelected="True"/>
+                <ComboBoxItem Content="Light"/>
+                <ComboBoxItem Content="Dark"/>
+            </ComboBox>
+            <Button x:Name="btnConnect" Content="Connect" Width="100" Height="32" Click="BtnConnect_Click"/>
+            <TextBlock x:Name="txtStatus" Text="Disconnected" VerticalAlignment="Center" Margin="12,0" Foreground="Gray"/>
+        </DockPanel>
+
+        <!-- Macro Selector -->
+        <DockPanel Grid.Row="1" Margin="0,0,0,8">
+            <TextBlock Text="Macro:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <ComboBox x:Name="cmbMacro" Width="200" SelectionChanged="CmbMacro_Changed">
+                <ComboBoxItem Content="0 — GP20"/>
+                <ComboBoxItem Content="1 — GP21"/>
+                <ComboBoxItem Content="2 — GP22"/>
+                <ComboBoxItem Content="3 — GP26"/>
+                <ComboBoxItem Content="4 — GP27"/>
+                <ComboBoxItem Content="5 — GP28"/>
+            </ComboBox>
+            <Button Content="Read" Width="70" Margin="8,0" Click="BtnRead_Click" x:Name="btnRead" IsEnabled="False"/>
+            <Button Content="Write" Width="70" Margin="0,0,8,0" Click="BtnWrite_Click" x:Name="btnWrite" IsEnabled="False"/>
+            <Button Content="Save to Flash" Width="110" Click="BtnFlash_Click" x:Name="btnFlash" IsEnabled="False"
+                    Style="{StaticResource AccentButtonStyle}"/>
+        </DockPanel>
+
+        <!-- Step Editor -->
+        <GroupBox Grid.Row="2" Header="Macro Steps" Margin="0,0,0,8">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                    <TextBlock Text="Pin:" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                    <TextBox x:Name="txtPin" Width="50" Text="20"/>
+                    <TextBlock Text="Mode:" VerticalAlignment="Center" Margin="12,0,4,0"/>
+                    <ComboBox x:Name="cmbMode" Width="120">
+                        <ComboBoxItem Content="One-shot" IsSelected="True"/>
+                        <ComboBoxItem Content="Hold-repeat"/>
+                        <ComboBoxItem Content="Toggle"/>
+                    </ComboBox>
+                    <TextBlock Text="Repeat ms:" VerticalAlignment="Center" Margin="12,0,4,0"/>
+                    <TextBox x:Name="txtRepeat" Width="60" Text="200"/>
+                </StackPanel>
+
+                <ListView Grid.Row="1" x:Name="lvSteps" Margin="0,0,0,4">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="#" Width="30" DisplayMemberBinding="{Binding Index}"/>
+                            <GridViewColumn Header="Action" Width="280" DisplayMemberBinding="{Binding Step.Description}"/>
+                            <GridViewColumn Header="Delay" Width="70" DisplayMemberBinding="{Binding Step.DelayMs}"/>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+
+                <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,4,0,0">
+                    <Button Content="+ Add Step" Click="BtnAddStep_Click" Width="90"/>
+                    <Button Content="- Remove" Click="BtnRemoveStep_Click" Width="80" Margin="8,0"/>
+                    <Button Content="Edit" Click="BtnEditStep_Click" Width="60" Margin="8,0"/>
+                    <TextBlock VerticalAlignment="Center" Margin="16,0,0,0" Foreground="Gray" FontSize="11"
+                               Text="F1=0x3A F2=0x3B ... F9=0x42 | Mouse: 1=L 2=R"/>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+
+        <!-- Quick Presets -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,0,0,8">
+            <TextBlock Text="Quick:" VerticalAlignment="Center" Margin="0,0,8,0" FontWeight="SemiBold"/>
+            <Button Content="F1 Spam" Click="QuickF1Spam_Click" Margin="0,0,4,0"/>
+            <Button Content="Skill Combo (F2→Click→Move→DblClick)" Click="QuickSkillCombo_Click" Margin="0,0,4,0"/>
+            <Button Content="Potion (F9)" Click="QuickPotion_Click"/>
+        </StackPanel>
+
+        <!-- Log -->
+        <TextBox Grid.Row="4" x:Name="txtLog" IsReadOnly="True" VerticalScrollBarVisibility="Auto"
+                 TextWrapping="Wrap" FontFamily="Consolas" FontSize="11"/>
+    </Grid>
+</Window>
